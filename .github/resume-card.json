@@ -5,7 +5,7 @@
     "ru": "Go-сервис авторизации со встроенным Open Policy Agent, горячей перезагрузкой Rego-политик и проверкой ролей из JWT в формате Keycloak."
   },
   "downloadLine": {
-    "en": "embedded OPA (Rego) role authorization, atomic hot reload, Keycloak JWT roles",
+    "en": "embedded OPA (Rego), Keycloak JWT roles, atomic policy hot reload",
     "ru": "встроенный OPA (Rego), роли Keycloak JWT, атомарная горячая перезагрузка"
   },
   "highlights": [
