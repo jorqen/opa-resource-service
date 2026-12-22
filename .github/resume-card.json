@@ -1,8 +1,8 @@
 {
   "name": "OPA Resource Service",
   "summary": {
-    "en": "Go authorization service using embedded Open Policy Agent with hot-reloaded Rego policies and role checks on Keycloak JWT claims.",
-    "ru": "Go-сервис авторизации со встроенным Open Policy Agent, горячей перезагрузкой Rego-политик и проверкой ролей из Keycloak JWT."
+    "en": "Go authorization service using embedded Open Policy Agent with hot-reloaded Rego policies and role checks on Keycloak-format JWT claims.",
+    "ru": "Go-сервис авторизации со встроенным Open Policy Agent, горячей перезагрузкой Rego-политик и проверкой ролей из JWT в формате Keycloak."
   },
   "downloadLine": {
     "en": "embedded OPA (Rego) role authorization, atomic hot reload, Keycloak JWT roles",
