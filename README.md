@@ -1,9 +1,20 @@
-# opa-resource-service
+# OPA Resource Service
 
-An HTTP service that authorizes requests with [Open Policy Agent](https://www.openpolicyagent.org/)
-embedded as a Go library. The single endpoint `GET /resource` is protected by a
-Keycloak bearer token; the user's realm roles are extracted from the token and
-checked against a Rego policy on every request.
+An HTTP service that authorizes requests with [Open Policy Agent](https://www.openpolicyagent.org/) embedded as a Go library. `GET /resource` is protected by a Keycloak-format bearer token: realm roles (`realm_access.roles`) are extracted from the token and evaluated against a hot-reloaded Rego policy on every request.
+
+> **Русская сводка:** Go-сервис авторизации со встроенным Open Policy Agent (Rego) и горячей перезагрузкой политик через `fsnotify` без рестарта. Из заголовка `Authorization: Bearer` извлекаются роли `realm_access.roles` из JWT и проверяются политикой `data.authz.allow`. В текущей демонстрационной реализации подпись JWT и JWKS не проверяются (см. [Note on JWT verification](#note-on-jwt-verification)).
+
+## Key features
+
+- **Embedded OPA v1** — policies are compiled once with `rego.PrepareForEval` and reused for concurrent evaluation.
+- **Atomic policy hot-reload** — `fsnotify` watches the policy directory (catching editor renames); a valid edit swaps the prepared query via `atomic.Pointer`, while a compile error keeps the last good policy active.
+- **Role-based Rego policy** — request `{method, path, roles}` is evaluated against `data.authz.allow` (`admin` allows any method, `reader` allows `GET`).
+- **Clear HTTP contract** — returns JSON `{"error", "message"}` bodies with `401` for missing or malformed bearer tokens and `403` for insufficient roles; graceful shutdown on signals.
+- **Tested** — Go unit tests for claim parsing, authorizer, hot-reload and HTTP middleware (`go test ./...`), plus Rego policy tests (`opa test`).
+
+## Stack
+
+Go 1.25+ · Open Policy Agent (`github.com/open-policy-agent/opa/v1/rego`) · Rego · fsnotify · Keycloak JWT claims
 
 ## How it works
 
@@ -33,7 +44,7 @@ every request.
 - Go 1.25+ (required by the OPA library)
 - [`opa`](https://www.openpolicyagent.org/docs/latest/#running-opa) CLI — only to run the policy tests
 
-## Run
+## Quick start / Run
 
 ```sh
 go run ./cmd/server
@@ -95,7 +106,7 @@ PY
 ## Tests
 
 ```sh
-go test ./...        # claim parsing, OPA authorizer, HTTP middleware
+go test ./...        # claim parsing, OPA authorizer, hot-reload and HTTP middleware
 opa test policy/ -v  # Rego policy
 ```
 
@@ -104,18 +115,10 @@ opa test policy/ -v  # Rego policy
 ```
 cmd/server      entrypoint: flags, signal handling, graceful shutdown
 internal/auth   Keycloak JWT claim extraction
-internal/authz  OPA wrapper: PrepareForEval, evaluation, hot-reload
+internal/authz  OPA wrapper: PrepareForEval, atomic query swap, fsnotify hot-reload
 internal/server HTTP handler, auth middleware, JSON responses
 policy          Rego policy and its tests
 ```
-
-## Bonus features
-
-- **Hot-reload** — the policy file is watched; a valid edit is recompiled and
-  swapped in atomically, with no restart and no dropped requests. An invalid
-  edit is logged and ignored, keeping the last good policy in effect.
-- **Clear denials** — `401` and `403` return a JSON `{"error", "message"}` body
-  rather than an empty response.
 
 ## Note on JWT verification
 

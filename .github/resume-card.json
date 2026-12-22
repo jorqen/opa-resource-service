@@ -1,0 +1,29 @@
+{
+  "name": "OPA Resource Service",
+  "summary": {
+    "en": "Go authorization service using embedded Open Policy Agent with hot-reloaded Rego policies and role checks on Keycloak JWT claims.",
+    "ru": "Go-сервис авторизации со встроенным Open Policy Agent, горячей перезагрузкой Rego-политик и проверкой ролей из Keycloak JWT."
+  },
+  "downloadLine": {
+    "en": "embedded OPA (Rego) role authorization, atomic hot reload, Keycloak JWT claims",
+    "ru": "встроенный OPA (Rego), роли Keycloak JWT, атомарная горячая перезагрузка"
+  },
+  "highlights": [
+    {
+      "en": "Embeds OPA v1 with rego.PrepareForEval and an atomic.Pointer query swap; fsnotify watches the policy directory and keeps the last valid policy on compile errors.",
+      "ru": "Встроенный OPA v1 через rego.PrepareForEval и атомарная подмена запроса через atomic.Pointer; fsnotify следит за каталогом и при ошибке компиляции оставляет последнюю рабочую политику."
+    },
+    {
+      "en": "Maps Keycloak bearer JWT realm_access.roles into policy input for data.authz.allow with JSON 401/403 errors; JWT signature and JWKS verification are out of scope.",
+      "ru": "Передаёт realm_access.roles из Keycloak bearer JWT во вход data.authz.allow с JSON-ошибками 401 и 403; проверка подписи JWT и JWKS в демо не реализованы."
+    }
+  ],
+  "stack": [
+    "Go",
+    "Open Policy Agent",
+    "Rego",
+    "Keycloak",
+    "JWT",
+    "fsnotify"
+  ]
+}
