@@ -5,8 +5,8 @@
     "ru": "Go-сервис авторизации со встроенным Open Policy Agent, горячей перезагрузкой Rego-политик и проверкой ролей из JWT в формате Keycloak."
   },
   "downloadLine": {
-    "en": "embedded OPA (Rego), Keycloak JWT roles, atomic policy hot reload",
-    "ru": "встроенный OPA (Rego), роли Keycloak JWT, атомарная горячая перезагрузка"
+    "en": "Go service with embedded OPA (Rego), Keycloak-format JWT roles, atomic policy hot reload",
+    "ru": "Go-сервис со встроенным OPA (Rego), роли из JWT формата Keycloak, атомарная горячая перезагрузка"
   },
   "highlights": [
     {
@@ -14,15 +14,15 @@
       "ru": "Встроенный OPA v1 через rego.PrepareForEval и атомарная подмена запроса через atomic.Pointer; fsnotify следит за каталогом и при ошибке компиляции оставляет последнюю рабочую политику."
     },
     {
-      "en": "Maps Keycloak JWT realm_access.roles into data.authz.allow policy input with typed JSON 401/403 errors; verified by Go unit tests and OPA policy tests.",
-      "ru": "Передаёт роли realm_access.roles из Keycloak JWT во вход политики data.authz.allow с типизированными JSON-ошибками 401/403; покрыто unit-тестами Go и policy-тестами OPA."
+      "en": "Maps realm_access.roles from Keycloak-format JWT payloads (signature check delegated to the gateway) to input.roles for the data.authz.allow query, with JSON 401/403 errors; go test and opa test suites.",
+      "ru": "Передаёт realm_access.roles из payload JWT формата Keycloak (проверка подписи делегирована шлюзу) в input.roles для запроса data.authz.allow, с JSON-ошибками 401/403; тесты go test и opa test."
     }
   ],
   "stack": [
     "Go",
     "Open Policy Agent",
     "Rego",
-    "Keycloak",
+    "RBAC",
     "JWT",
     "fsnotify"
   ]
